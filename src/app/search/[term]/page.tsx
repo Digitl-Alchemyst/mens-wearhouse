@@ -3,12 +3,18 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 type Props = {
-  params: {
+  params: Promise<{
     term: string;
-  };
+  }>;
 };
 
-function SearchPage({ params: { term } }: Props) {
+async function SearchPage(props: Props) {
+  const params = await props.params;
+
+  const {
+    term
+  } = params;
+
   if (!term) notFound();
 
   const decodedTerm = decodeURI(term);

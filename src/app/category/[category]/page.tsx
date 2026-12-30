@@ -6,9 +6,9 @@ import { notFound } from 'next/navigation';
 import { useRouter } from 'next/navigation';
 
 type Props = {
-  params: {
+  params: Promise<{
     category: string;
-  };
+  }>;
 };
 
 const suits = bestSellingSuits;
@@ -20,7 +20,13 @@ const boys = bestSellingBoys;
 const pants = bestSellingPants;
 
 
-function SearchPage({ params: { category } }: Props) {
+async function SearchPage(props: Props) {
+  const params = await props.params;
+
+  const {
+    category
+  } = params;
+
   if (!category) notFound();
 
   const decodedCategory = decodeURIComponent(category);

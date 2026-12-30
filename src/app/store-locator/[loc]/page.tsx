@@ -4,18 +4,24 @@ import { notFound } from 'next/navigation';
 
 
 type Props = {
-  params: {
+  params: Promise<{
     loc: string;
-  };
+  }>;
 };
 
 
 
 
-function SearchPage({ params: { loc } }: Props) {
+async function SearchPage(props: Props) {
+  const params = await props.params;
+
+  const {
+    loc
+  } = params;
+
   if (!loc) notFound();
 
-    const decodedLoc = decodeURI(loc);
+  const decodedLoc = decodeURI(loc);
 
   return (
     <main className='mb-8 mt-8 flex w-full max-w-[1400px] flex-col space-y-2'>

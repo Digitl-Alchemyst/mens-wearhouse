@@ -25,7 +25,7 @@ const pants = bestSellingPants;
 const guides = fitGuides;
 const brands = brandsWeLove;
 
-export const revalidate = 180 * 20;
+export const revalidate = 3600;
 
 export default function Home() {
   return (
